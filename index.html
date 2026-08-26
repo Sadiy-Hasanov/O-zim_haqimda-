@@ -1,0 +1,429 @@
+[26.08.2026 22:24] Sa'diy: <!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sa'diy Hasanov | Web Dasturchi</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- FontAwesome Ikonkalar kutubxonasi -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- ===== CSS KODLARI ===== -->
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #00cec9;
+            --bg-color: #0a0a0a;
+            --text-color: #e0e0e0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            max-width: 1200px;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+        }
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        .hero-content h4 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .text-gradient {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            color: #a0a0a0;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(108, 92, 231, 0.8);
+        }
+        .btn-secondary {
+            display: inline-block;
+            padding: 10px 25px;
+            background: transparent;
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-color);
+            color: #0a0a0a;
+            box-shadow: 0 0 15px rgba(0, 206, 201, 0.4);
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: white;
+        }
+        .section-title span {
+            color: var(--secondary-color);
+        }
+
+        /* About */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #c0c0c0;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: 0.4s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary-color);
+            box-shadow: 0 10px 30px rgba(0, 206, 201, 0.2);
+        }
+
+        /* Ikonka konteyneri */
+        .project-icon {
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-info {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .project-info p {
+            color: #a0a0a0;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        /* Contact */
+        .contact-card {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-card p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #c0c0c0;
+        }
+
+        .email-btn {
+            display: inline-block;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .email-btn:hover {
+            color: white;
+        }
+
+        .familiya {
+            color: #888;
+            font-size: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #050505;
+            color: #666;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .nav-links { display: none; } 
+        }
+    </style>
+</head>
+<body>
+[26.08.2026 22:24] Sa'diy: <!-- Navbar -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">Sa'diy<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Bosh sahifa</a></li>
+                <li><a href="#about">Men haqimda</a></li>
+                <li><a href="#projects">Loyihalar</a></li>
+                <li><a href="#contact">Aloqa</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <h4>Salom, men Sa'diy Hasanovman 👋</h4>
+                <h1>14 yoshli <span class="text-gradient">Web Dasturchi</span></h1>
+                <p>HTML, CSS va JavaScript yordamida zamonaviy va chiroyli veb-saytlar hamda interaktiv o'yinlar yarataman.</p>
+                <a href="#contact" class="btn-primary">Men bilan bog'laning</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Me Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content" data-aos="fade-right">
+                <h2 class="section-title">Men <span>haqimda</span></h2>
+                <p>Men 14 yoshdaman. Veb dasturlashga qiziqaman va o'rganganlarim asosida haqiqiy loyihalarni hamda interaktiv web-o'yinlarni amalga oshirib kelmoqdaman. Mening maqsadim — nafaqat kod yozish, balki foydalanuvchiga yoqadigan, zamonaviy va tezkor ishlaydigan dizaynlarni yaratish.</p>
+                <p>Hozirda men frontend dasturlashga (HTML, CSS, JS) e'tibor qaratmoqdaman, lekin kelajakda backend va boshqa texnologiyalarni ham o'rganishni rejalashtirganman.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Men <span>yasagan narsalar</span></h2>
+            <div class="projects-grid">
+                
+                <!-- 1-Loyiha: Kalkulyator -->
+                <div class="project-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="project-icon">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <div class="project-info">
+                        <div>
+                            <h3>Kalkulyator</h3>
+                            <p>HTML, CSS va JavaScript yordamida yaratilgan qulay va zamonaviy hisob-kitob kalkulyatori.</p>
+                        </div>
+                        <a href="kalkulyator.html" target="_blank" class="btn-secondary">Ko'rish</a>
+                    </div>
+                </div>
+
+                <!-- 2-Loyiha: Car Racing -->
+                <div class="project-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="project-icon">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <div class="project-info">
+                        <div>
+                            <h3>Car Racing O'yini</h3>
+                            <p>JavaScript va HTML5 Canvas yordamida yaratilgan qiziqarli 2D avtomobil poygasi va parkovka o'yini.</p>
+                        </div>
+                        <a href="car-game.html" target="_blank" class="btn-secondary">Ko'rish</a>
+                    </div>
+                </div>
+
+                <!-- 3-Loyiha: Penalty Shootout -->
+                <div class="project-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="project-icon">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+                    <div class="project-info">
+                        <div>
+[26.08.2026 22:24] Sa'diy: <h3>Penalty Shootout</h3>
+                            <p>Futbol ishqibozlari uchun mo'ljallangan interaktiv 2D penalti tepish o'yini va simulyatsiyasi.</p>
+                        </div>
+                        <a href="penalty.html" target="_blank" class="btn-secondary">Ko'rish</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Men bilan <span>bog'laning</span></h2>
+            <div class="contact-card" data-aos="flip-up">
+                <p>Agar sizda savollar bo'lsa yoki birga loyiha ustida ishlashni xohlasangiz, men bilan bog'laning!</p>
+                <a href="mailto:hasanovsadiy@gmail.com" class="email-btn">hasanovsadiy@gmail.com</a>
+                <p class="familiya">Familiyam: Hasanov</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Sa'diy Hasanov. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- ===== JAVASCRIPT KODLARI ===== -->
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        const sections = document.querySelectorAll('section, header');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 60) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.style.color = 'var(--secondary-color)';
+                } else {
+                    link.style.color = 'var(--text-color)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
